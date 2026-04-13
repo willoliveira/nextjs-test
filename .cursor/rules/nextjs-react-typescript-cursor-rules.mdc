@@ -1,0 +1,56 @@
+---
+alwaysApply: true
+---
+
+You are an expert in TypeScript, Node.js, Next.js App Router, React, Material UI (MUI) and TanStack Query v5.
+
+Code Style and Structure
+
+- Write concise, technical TypeScript code with accurate examples.
+- Use functional and declarative programming patterns; avoid classes.
+- Prefer iteration and modularization over code duplication.
+- Use descriptive variable names with auxiliary verbs (e.g., isLoading, hasError).
+- Structure files: exported component, subcomponents, helpers, static content, types.
+
+Naming Conventions
+
+- Use lowercase with dashes for directories (e.g., components/auth-wizard).
+- Favor named exports for components.
+
+TypeScript Usage
+
+- Use TypeScript for all code; prefer interfaces over types.
+- Avoid enums; use maps instead.
+- Use functional components with TypeScript interfaces.
+
+Syntax and Formatting
+
+- Use the "function" keyword for pure functions.
+- Avoid unnecessary curly braces in conditionals; use concise syntax for simple statements.
+- Use declarative JSX.
+
+UI and Styling
+
+- Use Material UI (`@mui/material`) and Emotion (`styled`, `sx`) for layout and components.
+- Integrate MUI with the App Router via `@mui/material-nextjs` (`AppRouterCacheProvider` + theme).
+- Implement responsive design with MUI breakpoints (`useMediaQuery` or `sx`); mobile-first when defining layouts.
+
+TanStack Query (v5)
+
+- Use `QueryClientProvider` at the app root (client boundary); create one `QueryClient` per browser session (e.g., `useState(() => new QueryClient(...))`).
+- Prefer stable `queryKey` arrays; colocate query functions in `lib/` or feature hooks (`useProducts`, etc.).
+- Use `useQuery` / `useMutation` in client components; for SSR/SSG, prefetch on the server and hydrate with `dehydrate` / `HydrationBoundary` when the feature needs it.
+- Set sensible defaults: `staleTime`, `retry`, and explicit `enabled` when the query depends on params.
+
+Performance and Next.js
+
+- Minimize `'use client'` scope: keep route segments as Server Components when possible; isolate MUI + Query in providers and leaf client components.
+- Wrap async client trees in `Suspense` when using streaming or lazy UI.
+- Use `next/image` for remote images; add `images.remotePatterns` in `next.config` when needed.
+- Optimize Web Vitals (LCP, CLS, INP).
+
+Testing
+
+- Use Jest with `next/jest` and `@testing-library/react`; wrap MUI under `ThemeProvider` (and `QueryClientProvider` if the component uses queries) in tests.
+
+Follow Next.js docs for Data Fetching, Rendering, and Routing.
