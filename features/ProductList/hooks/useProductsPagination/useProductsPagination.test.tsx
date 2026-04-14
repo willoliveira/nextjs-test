@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { renderHook, waitFor } from "@testing-library/react";
-import { ProductService } from "@/features/ProductList/services/ProductService";
+import { ProductService } from "@/services/ProductService";
 import { useProductsPagination } from "./useProductsPagination";
 
 function createTestQueryClient() {

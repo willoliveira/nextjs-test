@@ -1,6 +1,6 @@
-import { ProductService } from "@/features/ProductList/services/ProductService";
+import { ProductService } from "@/services/ProductService";
 import { useQuery } from "@tanstack/react-query";
-import { GetProductsPaginationParams } from "@/features/product/types";
+import { GetProductsPaginationParams } from "@/features/ProductList/types";
 
 export const useProductsPagination = ({
   limit,

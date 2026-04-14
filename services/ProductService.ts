@@ -1,4 +1,7 @@
-import { GetProductsPaginationParams, Product } from "@/features/product/types";
+import {
+  GetProductsPaginationParams,
+  Product,
+} from "@/features/ProductList/types";
 import { Api } from "@/lib/Api";
 
 function getProducts({
@@ -8,6 +11,11 @@ function getProducts({
   return Api.get<Product[]>(`products?limit=${limit}&sort=${sort}`);
 }
 
+function getProductDetail(id: string) {
+  return Api.get<Product>(`products/${id}`);
+}
+
 export const ProductService = {
   getProducts,
+  getProductDetail,
 };

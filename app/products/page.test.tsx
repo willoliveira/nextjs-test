@@ -1,9 +1,9 @@
 import { renderWithProviders, screen } from "@/lib/test-utils";
-import Home from "@/app/page";
+import ProductsPage from "@/app/products/page";
 
-describe("Home page", () => {
+describe("Products page", () => {
   it("renders main heading", () => {
-    renderWithProviders(<Home />);
+    renderWithProviders(<ProductsPage />);
     expect(
       screen.getByRole("heading", {
         name: /Produtos/i,
