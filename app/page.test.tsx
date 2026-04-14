@@ -6,7 +6,7 @@ describe("Home page", () => {
     renderWithProviders(<Home />);
     expect(
       screen.getByRole("heading", {
-        name: /Next.js \+ MUI \+ TanStack Query/i,
+        name: /Produtos/i,
       }),
     ).toBeInTheDocument();
   });
