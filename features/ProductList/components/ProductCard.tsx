@@ -6,8 +6,15 @@ import {
   ProductCardImageContainer,
   Title,
 } from "./ProductCard.styles";
+import { useRouter } from "next/navigation";
 
 export function ProductCard({ product }: { product: Product }) {
+  const router = useRouter();
+
+  const handleClick = () => {
+    router.push(`/products/${product.id}`);
+  };
+
   return (
     <ProductCardContainer>
       <ProductCardImageContainer>
@@ -21,7 +28,7 @@ export function ProductCard({ product }: { product: Product }) {
       <Description variant="body1">
         {product.description || "Sem descrição"}
       </Description>
-      <Button variant="contained" color="info" fullWidth>
+      <Button variant="contained" color="info" fullWidth onClick={handleClick}>
         Ver mais
       </Button>
     </ProductCardContainer>

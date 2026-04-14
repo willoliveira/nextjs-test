@@ -1,6 +1,14 @@
-import { renderWithProviders, screen } from "@/lib/test-utils";
+import { fireEvent, renderWithProviders, screen } from "@/lib/test-utils";
 import type { Product } from "@/features/ProductList/types";
 import { ProductCard } from "./ProductCard";
+
+const router = {
+  push: jest.fn(),
+};
+
+jest.mock("next/navigation", () => ({
+  useRouter: () => router,
+}));
 
 function buildProduct(overrides: Partial<Product> = {}): Product {
   return {
@@ -58,5 +66,8 @@ describe("ProductCard", () => {
     expect(
       screen.getByRole("button", { name: "Ver mais" }),
     ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Ver mais" }));
+    expect(router.push).toHaveBeenCalledWith("/products/1");
   });
 });

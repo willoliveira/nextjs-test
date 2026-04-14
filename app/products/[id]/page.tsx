@@ -1,20 +1,29 @@
 import Container from "@mui/material/Container";
 import { MainLayout } from "@/components/layout/MainLayout/MainLayout";
 import { ProductDetail } from "@/features/ProductDetail/ProductDetail";
-import Typography from "@mui/material/Typography";
+import ArrowBackIcon from "@mui/icons-material/ArrowBackIosNew";
+import { Icon } from "@mui/material";
+import Link from "next/link";
 
-export default function Home() {
+export default function ProductDetailPage() {
   return (
     <MainLayout>
       <Container maxWidth="lg">
-        <Typography
-          variant="h4"
-          component="h1"
-          sx={{ fontWeight: 600, marginBottom: "16px" }}
+        <Link
+          href="/products"
+          style={{
+            fontWeight: 600,
+            marginBottom: "16px",
+            display: "flex",
+            alignItems: "center",
+            textDecoration: "none",
+            gap: 1,
+          }}
         >
-          Produto
-          <ProductDetail />
-        </Typography>
+          <Icon component={ArrowBackIcon} fontSize="small" />
+          Voltar
+        </Link>
+        <ProductDetail />
       </Container>
     </MainLayout>
   );

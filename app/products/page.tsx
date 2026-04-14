@@ -3,7 +3,7 @@ import { MainLayout } from "@/components/layout/MainLayout/MainLayout";
 import { ProductList } from "@/features/ProductList/ProductList";
 import Typography from "@mui/material/Typography";
 
-export default function Home() {
+export default function ProductsPage() {
   return (
     <MainLayout>
       <Container maxWidth="lg">
